@@ -1,0 +1,307 @@
+/* --- ESTILO GENERAL --- */
+:root {
+    --xp-purple: #5e3b8a; /* Morado barra */
+    --xp-light-purple: #8d6ec8; /* Borde ventana */
+    --xp-bg: #e0d0f5; /* Fondo ventana */
+    --black: #000000;
+    --neon-pink: #ff00ff;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none; /* Para que no seleccione texto al arrastrar */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Tahoma', sans-serif; /* Fuente clásica de XP */
+    background-color: #2c003e; /* Fondo morado oscuro */
+    /* Puedes poner una imagen de fondo aquí si quieres */
+    background-image: url('https://wallpaperaccess.com/full/1567846.jpg'); 
+    background-size: cover;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* --- ESCRITORIO --- */
+.desktop {
+    width: 100%;
+    height: calc(100vh - 40px);
+    position: relative;
+    padding: 20px;
+}
+
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100px;
+}
+
+.icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    cursor: pointer;
+}
+.icon img { width: 48px; height: 48px; }
+.icon span { margin-top: 5px; font-size: 14px; background: rgba(0,0,0,0.2); padding: 2px; border-radius: 4px; }
+
+/* --- VENTANAS XP MODIFICADAS (KUROMI THEME) --- */
+.xp-window {
+    background: var(--xp-bg);
+    border: 3px solid var(--xp-purple);
+    border-radius: 8px 8px 0 0;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+    position: absolute;
+}
+
+/* Título de la ventana */
+.title-bar {
+    background: linear-gradient(180deg, #8950b9 0%, #51257a 100%);
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px 5px 0 0;
+    text-shadow: 1px 1px 1px black;
+}
+
+.title-bar-controls button {
+    width: 20px;
+    height: 20px;
+    border: 1px solid white;
+    background: #d6bdf5;
+    color: black;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    margin-left: 2px;
+}
+
+.close-btn { background: #ff4d4d !important; color: white !important; }
+
+/* Cuerpo de la ventana */
+.window-body {
+    padding: 15px;
+    font-family: 'Tahoma', sans-serif;
+}
+
+/* --- VENTANA 1: GALERÍA --- */
+.gallery-window {
+    width: 500px;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.status-bar {
+    border-bottom: 1px solid #aaa;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #555;
+}
+
+.photo-collage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    min-height: 250px;
+    background: #f0f0f0;
+    border: 2px inset #fff;
+    padding: 20px;
+    position: relative;
+}
+
+.polaroid {
+    background: white;
+    padding: 10px 10px 30px 10px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    width: 140px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+.polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 20; }
+.polaroid img { width: 100%; height: 120px; object-fit: cover; border: 1px solid #ddd; }
+.polaroid span { font-family: 'VT323', monospace; font-size: 1.2rem; color: black; display: block; margin-top: 5px; }
+
+/* Rotaciones para que se vea collage */
+.rotate-left { transform: rotate(-5deg); }
+.rotate-right { transform: rotate(5deg); }
+
+.sticker-kuromi {
+    position: absolute;
+    bottom: -10px;
+    right: -20px;
+    width: 100px;
+}
+
+.message-area {
+    margin-top: 15px;
+    background: black;
+    color: #00ff00;
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    border: 2px inset #888;
+}
+
+/* --- VENTANA DE ALERTA (SYSTEM ALERT) --- */
+.error-window {
+    width: 320px;
+    position: absolute;
+    /* Lo pegamos abajo a la derecha */
+    bottom: 60px; /* Un poco arriba de la barra de tareas */
+    right: 20px;  /* Pegado al borde derecho */
+    
+    /* Quitamos lo que la centraba antes */
+    top: auto;
+    left: auto;
+    transform: none;
+    
+    z-index: 1000; /* Que quede encima de todo */
+    
+    /* Animación chida para que entre deslizándose */
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Agrega esta animación al final del CSS si quieres que entre suave */
+@keyframes slideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.error-bar { background: linear-gradient(180deg, #ff0055 0%, #990033 100%); }
+
+.error-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.error-content img { width: 40px; }
+
+.error-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+    height: 40px;
+}
+
+.error-buttons button {
+    padding: 5px 20px;
+    border: 2px outset #fff;
+    background: #e0e0e0;
+    cursor: pointer;
+    font-family: 'Tahoma', sans-serif;
+}
+.error-buttons button:active { border-style: inset; }
+
+#noBtn { position: relative; } /* Necesario para que el JS lo mueva */
+
+/* --- BARRA DE TAREAS --- */
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(180deg, #5e3b8a 0%, #2e0f52 100%); /* Morado */
+    border-top: 2px solid #8d6ec8;
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    z-index: 100;
+}
+
+.start-button {
+    background: linear-gradient(180deg, #33cc33 0%, #006600 100%); /* Verde XP clásico o negro Kuromi */
+    background: linear-gradient(180deg, #000 0%, #333 100%); /* Negro Kuromi */
+    color: white;
+    padding: 5px 15px 5px 10px;
+    border-radius: 0 15px 15px 0;
+    font-weight: bold;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    border: 1px solid #555;
+    margin-right: 10px;
+}
+
+.task-item {
+    width: 150px;
+    background: #4a2b70;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: inset 1px 1px 2px rgba(255,255,255,0.2);
+    border: 1px solid #2e0f52;
+}
+
+.task-item.active { background: #351a55; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5); }
+
+.notification-area {
+    margin-left: auto;
+    background: #351a55;
+    padding: 5px 15px;
+    border-radius: 2px;
+    border: 1px inset #555;
+    color: white;
+    font-size: 12px;
+}
+
+/* --- PINK SCREEN OF DEATH (FINAL) --- */
+.bsod {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #ff0080; /* Rosa fuerte */
+    color: white;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Centrado */
+    text-align: left; /* Texto alineado a la izquierda estilo DOS */
+    padding: 50px;
+    z-index: 9999;
+}
+.hidden { display: none; }
+
+/* --- HACER QUE LA GALERÍA TENGA SCROLL --- */
+.photo-collage {
+    max-height: 350px; /* Altura máxima antes de activar el scroll */
+    overflow-y: auto;  /* Activa el scroll vertical */
+    overflow-x: hidden; /* Oculta el scroll horizontal */
+    align-content: flex-start; /* Acomoda las fotos desde arriba */
+    padding-right: 5px; /* Espacio para que no se pegue a la barra */
+}
+
+/* --- ESTILO DE LA BARRA DE SCROLL (Para que combine con Kuromi) --- */
+.photo-collage::-webkit-scrollbar {
+    width: 10px;
+}
+.photo-collage::-webkit-scrollbar-track {
+    background: #2c003e; /* Fondo oscuro */
+    border-radius: 4px;
+}
+.photo-collage::-webkit-scrollbar-thumb {
+    background: #8d6ec8; /* Moradito claro */
+    border: 2px solid #2c003e;
+    border-radius: 6px;
+}
+.photo-collage::-webkit-scrollbar-thumb:hover {
+    background: #a580e6;
+}

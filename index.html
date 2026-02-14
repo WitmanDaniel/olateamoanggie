@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love OS - Love Edition 💜</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="desktop">
+        
+        <div class="desktop-icons">
+            <div class="icon">
+                <img src="https://img.icons8.com/color/48/my-computer--v1.png" alt="PC">
+                <span>Mi Corazón</span>
+            </div>
+            <div class="icon">
+                <img src="https://img.icons8.com/color/48/folder-invoices--v1.png" alt="Carpeta">
+                <span>Nuestras Fotos</span>
+            </div>
+        </div>
+
+        <div class="xp-window gallery-window">
+            <div class="title-bar">
+                <div class="title-bar-text">💜 Visualizador de Recuerdos.exe</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize">_</button>
+                    <button aria-label="Maximize">□</button>
+                    <button aria-label="Close" class="close-btn">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <p class="status-bar">Cargando archivos de amor... 100%</p>
+                
+                <div class="photo-collage">
+                    
+                    <div class="polaroid rotate-left">
+                        <img src="img/foto1.jpg" onerror="this.src='https://via.placeholder.com/150'" alt="Foto 1">
+                        <span>Nosotros 🖤</span>
+                    </div>
+                    
+                    <div class="polaroid rotate-right">
+                        <img src="img/foto2.jpg" onerror="this.src='https://via.placeholder.com/150'" alt="Foto 2">
+                        <span>Te amo</span>
+                    </div>
+                    
+                    <div class="polaroid">
+                        <img src="img/foto3.jpg" onerror="this.src='https://via.placeholder.com/150'" alt="Foto 3">
+                        <span>Eres mi vidita ✨</span>
+                    </div>
+
+                    <div class="polaroid rotate-left">
+                        <img src="img/foto4.jpg" onerror="this.src='https://via.placeholder.com/150'" alt="Foto 4">
+                        <span>Agradezco los buenos momentos contigo 💜</span>
+                    </div>
+
+                    <div class="polaroid rotate-right">
+                        <img src="img/foto5.jpg" onerror="this.src='https://via.placeholder.com/150'" alt="Foto 5">
+                        <span>Tú y Yo</span>
+                    </div>
+
+                    <div class="polaroid">
+                        <img src="img/foto6.jpg" onerror="this.src='https://via.placeholder.com/150'" alt="Foto 6">
+                        <span>juntos por siempre w</span>
+                    </div>
+
+                    <img src="https://i.pinimg.com/originals/c7/4e/ca/c74ecaa980838f6bf2bf601c0fc79eb1.gif" class="sticker-kuromi" onerror="this.style.display='none'" alt="Kuromi">
+                </div>
+
+                <div class="message-area">
+                    <p>>_ Hola w. Hice este programa solo para ti, me olvidé un poco comoo hacer lenguaje html xdd, te amo.</p>
+                    <p>>_ Eres mi vidita, mi amorcito ¿Lista para ser mi San Valentín uwu?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="xp-window error-window">
+            <div class="title-bar error-bar">
+                <div class="title-bar-text">⚠️ SYSTEM ALERT</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Close">X</button>
+                </div>
+            </div>
+            <div class="window-body error-body">
+                <div class="error-content">
+                    <img src="https://img.icons8.com/fluency/48/skull.png" alt="Error">
+                    <p>Se ha detectado un exceso de amor en el sistema.</p>
+                    <p><strong>¿Quieres ser mi San Valentín?</strong></p>
+                </div>
+                <div class="error-buttons">
+                    <button id="yesBtn">Sí, Acepto</button>
+                    <button id="noBtn">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="image-viewer" class="xp-window viewer-window hidden">
+            <div class="title-bar">
+                <div class="title-bar-text">📷 Visualizador de Windows - [Amor.jpg]</div>
+                <div class="title-bar-controls">
+                    <button class="close-btn" onclick="closeViewer()">X</button>
+                </div>
+            </div>
+            <div class="window-body viewer-body">
+                <img id="full-image" src="" alt="Foto Grande">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="taskbar">
+        <div class="start-button">
+            <img src="https://img.icons8.com/color/48/skull.png" alt="Skull" width="20">
+            <span>Start</span>
+        </div>
+        <div class="taskbar-divider"></div>
+        <div class="task-item active">
+            <img src="https://clipground.com/images/pixel-heart-png-7.png" alt="Heart" width="16">
+            <span>Amor.exe</span>
+        </div>
+        <div class="notification-area">
+            <span id="clock">12:00 PM</span>
+        </div>
+    </div>
+
+    <div id="bsod" class="bsod hidden">
+        <h1>:)</h1>
+        <h2>Tu PC ha sido infectada con AMOR.</h2>
+        <p>CÓDIGO DE FELICIDAD: ELLA_DIJO_QUE_SI</p>
+        <br>
+        <p>...</p>
+        <p>Te amo mucho 💜💀</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
